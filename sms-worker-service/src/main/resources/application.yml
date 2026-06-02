@@ -1,0 +1,19 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: sms-worker-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: sms-worker-group
+      auto-offset-reset: earliest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+notification:
+  topics:
+    sms: notification.sms
+    dead-letter: notification.dead-letter
